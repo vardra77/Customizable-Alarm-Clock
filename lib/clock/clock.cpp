@@ -51,6 +51,7 @@ void clock_adjustTime(int dir, String toAdjust) {
     }
 
     tm_new.tm_sec = 0;
+    lastClock = millis();
 
     time_t t = mktime(&tm_new);
 
