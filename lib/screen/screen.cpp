@@ -135,11 +135,13 @@ bool screen_renderImage(String path)
 }
 
 String lastPath = current;
+bool lastState = clock_adjusting();
 void screen_update()
 {
-    if (lastPath != current || clock_passed())
+    if (lastPath != current || clock_passed() || lastState != clock_adjusting())
     {
         drawMain();
         lastPath = current;
+        lastState = clock_adjusting();
     }
 }

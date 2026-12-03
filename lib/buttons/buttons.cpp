@@ -15,13 +15,28 @@ struct btn
     std::function<void()> onHold;
 };
 
+String currentAdjust = "hr";
 std::unordered_map<std::string, btn> buttons = {
     {"ADD", {27, false, false, LOW, []() {
-        clock_adjustTime(1, "hr");
+        if(!clock_adjusting()) return;
+        clock_adjustTime(1, currentAdjust);
     }, 0, 0, {}}},
-    {"SUB", {17, false, false, LOW, {}, 2000, 0, []() {
-        clock_adjustTime(1, "min");
-    }}}
+    {"CLCK", {16, false, false, LOW, [](){
+        if(!clock_adjusting()) return;
+        if(currentAdjust == "hr") {
+            currentAdjust = "min";
+        } else {
+            clock_setAdjusting(false);
+        }
+    }, 2000, 0, []() {
+        if(clock_adjusting()) return;
+        clock_setAdjusting(true);
+        currentAdjust = "hr";
+    }}},
+     {"SUB", {17, false, false, LOW, []() {
+        if(!clock_adjusting()) return;
+        clock_adjustTime(-1, currentAdjust);
+    }, 0, 0, {}}},
 };
 
 bool buttons_init()
@@ -51,7 +66,7 @@ void buttons_update()
             {
                 info.lastHold = millis();
                 info.isPressed = true;
-                
+
                 if(info.onPress) {
                     info.onPress();
                 }

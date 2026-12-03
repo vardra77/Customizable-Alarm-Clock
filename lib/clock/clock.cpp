@@ -4,7 +4,7 @@
 const uint32_t clockInterval = 60000;
 uint32_t lastClock = 0;
 bool updated = false;
-bool adjusting = true;
+bool adjusting = false;
 
 bool clock_init()
 {
